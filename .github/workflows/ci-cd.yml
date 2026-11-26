@@ -1,0 +1,78 @@
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: astral-sh/setup-uv@v5
+      - name: Install everything
+        run: uv sync --all-groups --frozen
+      - name: Lint and format check
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy src
+      - name: Tests with coverage
+        run: uv run pytest --cov=chatbot --cov-fail-under=80
+      - name: Security audit of dependencies
+        run: uv run pip-audit
+      - name: Docker build check (no push)
+        run: |
+          mkdir -p artifacts
+          docker build --target api -t chatbot-api .
+          docker build --target ui -t chatbot-ui .
+
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      # All groups here is simple and safe; the Docker image itself installs runtime packages only.
+      - name: Install packages
+        run: uv sync --all-groups --frozen
+      - name: Build artifacts (parse, chunk, index, train)
+        run: make artifacts
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # NOTE: image names must be lowercase. If your GitHub username has capitals,
+      # write the lowercase name by hand instead of ${{ github.repository }}.
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: api
+          push: true
+          tags: ghcr.io/${{ github.repository }}-api:${{ github.ref_name }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: ui
+          push: true
+          tags: ghcr.io/${{ github.repository }}-ui:${{ github.ref_name }}
+      # TODO deploy: call your host's deploy hook, for example:
+      # - run: curl -X POST "${{ secrets.DEPLOY_HOOK_URL }}"

@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.venv
+__pycache__
+tests
+evaluation
+data
+docs
+results
+src/chatbot/offline
+Makefile
+docker-compose.yml
+.pre-commit-config.yaml
+*.md
+# artifacts/ is NOT listed on purpose: it must be copied into the image
