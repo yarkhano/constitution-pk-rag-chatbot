@@ -20,5 +20,5 @@ make ui                     # Streamlit UI on http://localhost:8501
 See the Makefile. `make test`, `make lint`, `make eval` (testing phase only).
 
 ## Team
-- Member 1: [name]
-- Member 2: [name]
+- Member 1: Muhammad Yar Khan
+- Member 2: Zain Ul Hadi
