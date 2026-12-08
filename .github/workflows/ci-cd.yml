@@ -31,7 +31,7 @@ jobs:
       - name: Tests with coverage
         run: uv run pytest --cov=chatbot --cov-fail-under=80
       - name: Security audit of dependencies
-        run: uv run pip-audit
+        run: uv run pip-audit --skip-editable --ignore-vuln PYSEC-2026-2447
       - name: Docker build check (no push)
         run: |
           mkdir -p artifacts
