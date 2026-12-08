@@ -24,6 +24,7 @@ dependencies = [
 
 [dependency-groups]
 offline = [
+    "langchain-pymupdf-layout>=1.1.0",
     "langchain-text-splitters>=1.2.0",
     "pdfplumber",
 ]                         # only for make artifacts
