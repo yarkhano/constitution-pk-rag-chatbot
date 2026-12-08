@@ -23,7 +23,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-offline = ["pdfplumber"]                         # only for make artifacts
+offline = [
+    "langchain-text-splitters>=1.2.0",
+    "pdfplumber",
+]                         # only for make artifacts
 eval = ["ragas", "pandas", "matplotlib"]         # testing phase only
 ui = ["streamlit", "requests"]                   # UI image / local UI
 dev = ["pytest", "pytest-cov", "httpx", "ruff", "mypy", "pre-commit", "pip-audit"]
