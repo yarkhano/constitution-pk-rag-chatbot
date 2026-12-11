@@ -3,6 +3,7 @@
 Run with `make index` (same as `python -m chatbot.offline.build index`).
 """
 
+import csv
 import hashlib
 import json
 import logging
@@ -20,6 +21,9 @@ PDF_PATH = Path("data/constitution_1973.pdf")
 CHUNKS_PATH = Path("artifacts/chunks.jsonl")
 BM25_PATH = Path("artifacts/bm25.pkl")
 MANIFEST_PATH = Path("artifacts/manifest.json")
+SCOPE_DATA_PATH = Path("data/scope_examples.csv")
+SCOPE_MODEL_PATH = Path("artifacts/scope_clf.joblib")
+SCOPE_HOLDOUT_PATH = Path("artifacts/scope_holdout.csv")
 CONFIG_PATH = Path("config.yaml")
 BATCH_SIZE = 100  # vectors per Pinecone upsert request
 
@@ -110,13 +114,56 @@ def index() -> None:
     write_manifest(chunks, config)
 
 
+def train(
+    data_path: Path = SCOPE_DATA_PATH,
+    model_path: Path = SCOPE_MODEL_PATH,
+    holdout_path: Path = SCOPE_HOLDOUT_PATH,
+) -> None:
+    """Scope classifier: TF-IDF + Logistic Regression, label 1 = about the Constitution.
+
+    20% of the examples are held out (not trained on) for evaluation/metrics.py.
+    """
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+
+    with data_path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    questions = [r["question"] for r in rows]
+    labels = [int(r["label"]) for r in rows]
+
+    x_train, x_test, y_train, y_test = train_test_split(
+        questions, labels, test_size=0.2, stratify=labels, random_state=42
+    )
+    classifier = make_pipeline(
+        TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True),
+        LogisticRegression(max_iter=1000),
+    )
+    classifier.fit(x_train, y_train)
+
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(classifier, model_path)
+    with holdout_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["question", "label"])
+        writer.writerows(zip(x_test, y_test, strict=True))
+    log.info(
+        "trained scope classifier on %d questions, held-out accuracy %.2f",
+        len(x_train),
+        classifier.score(x_test, y_test),
+    )
+
+
 def main(argv: list[str]) -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     command = argv[1] if len(argv) > 1 else ""
     if command == "index":
         index()
+    elif command == "train":
+        train()
     else:
-        raise SystemExit("usage: python -m chatbot.offline.build index")
+        raise SystemExit("usage: python -m chatbot.offline.build index|train")
 
 
 if __name__ == "__main__":
