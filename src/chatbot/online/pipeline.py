@@ -19,6 +19,7 @@ from chatbot.online.guards import (
     OUT_OF_SCOPE_ANSWER,
     check_input,
     check_output,
+    cited_articles,
     is_in_scope,
 )
 from chatbot.online.retriever import Retriever
@@ -76,6 +77,22 @@ def to_sources(chunks: list[dict]) -> list[Source]:
         )
         for c in chunks
     ]
+
+
+def cited_chunks(answer: str, chunks: list[dict], fallback: int = 2) -> list[dict]:
+    """Only the chunks whose article the answer cites (one per article).
+
+    If the answer cites nothing, keep the top `fallback` chunks.
+    """
+    cited = cited_articles(answer)
+    picked: list[dict] = []
+    seen: set[str] = set()
+    for chunk in chunks:
+        article = str(chunk.get("article", "")).upper()
+        if article in cited and article not in seen:
+            picked.append(chunk)
+            seen.add(article)
+    return picked or chunks[:fallback]
 
 
 class Pipeline:
@@ -191,7 +208,10 @@ class Pipeline:
         timings["output"] = _ms(start)
         timings["total"] = _ms(total)
         return ChatResponse(
-            answer=text, sources=to_sources(chunks), in_scope=True, latency_ms=timings
+            answer=text,
+            sources=to_sources(cited_chunks(text, chunks)),
+            in_scope=True,
+            latency_ms=timings,
         )
 
     def stream_answer(

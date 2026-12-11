@@ -133,6 +133,14 @@ def test_follow_up_question_is_rewritten(chunks, settings):
     assert not needs_rewrite("What does Article 25 say about equality of citizens?", [])
 
 
+def test_only_cited_articles_are_sources(chunks):
+    from chatbot.online.pipeline import cited_chunks
+
+    picked = cited_chunks("Free education for children (Article 25A).", chunks)
+    assert [c["article"] for c in picked] == ["25A"]
+    assert len(cited_chunks("No citation here.", chunks)) == 2  # fallback: top 2
+
+
 def test_manifest_mismatch_stops_startup(settings):
     with pytest.raises(RuntimeError):
         check_manifest({"embedding_model": "another-model"}, settings)

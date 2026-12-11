@@ -88,6 +88,7 @@ class Retriever:
         """Exact matches first, then the reranked hybrid results (no duplicates)."""
         exact = self.exact_lookup(question)
         fused = rrf([self.dense_search(question), self.keyword_search(question)], self.rrf_k)
+        # rerank only the best 10 candidates (the reranker is the slowest step)
         candidates = [self.by_id[i] for i in fused if i in self.by_id][:10]
         reranked = self.rerank(question, candidates)
         exact_ids = {c["chunk_id"] for c in exact}
