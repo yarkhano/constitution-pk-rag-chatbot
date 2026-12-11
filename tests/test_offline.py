@@ -108,3 +108,52 @@ def test_save_chunks(tmp_path) -> None:
     lines = out.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 2
     assert json.loads(lines[0])["chunk_id"] == "art-1-0"
+
+
+def test_build_bm25_and_manifest(tmp_path) -> None:
+    import joblib
+
+    from chatbot.offline.build import build_bm25, load_chunks, load_config, write_manifest
+
+    chunks_file = tmp_path / "chunks.jsonl"
+    chunks_file.write_text(
+        '{"chunk_id": "art-25-0", "text": "equality of citizens"}\n'
+        '{"chunk_id": "art-25A-0", "text": "right to education"}\n'
+        '{"chunk_id": "art-19A-0", "text": "right to information"}\n',
+        encoding="utf-8",
+    )
+    chunks = load_chunks(chunks_file)
+    assert len(chunks) == 3
+
+    build_bm25(chunks, tmp_path / "bm25.pkl")
+    saved = joblib.load(tmp_path / "bm25.pkl")
+    assert saved["ids"] == ["art-25-0", "art-25A-0", "art-19A-0"]
+    scores = saved["bm25"].get_scores(["education"])
+    assert scores.argmax() == 1
+
+    write_manifest(chunks, load_config(), tmp_path / "manifest.json")
+    manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["n_chunks"] == 3
+    assert manifest["namespace"] == "c400-o50"
+    assert len(manifest["pdf_sha256"]) == 64
+
+
+def test_train_scope_classifier(tmp_path) -> None:
+    import csv
+
+    import joblib
+
+    from chatbot.offline.build import train
+
+    data = tmp_path / "scope.csv"
+    with data.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["question", "label"])
+        for i in range(10):
+            writer.writerow([f"What does Article {i} of the Constitution say?", 1])
+            writer.writerow([f"What is the weather in city {i} today?", 0])
+
+    train(data, tmp_path / "scope.joblib", tmp_path / "holdout.csv")
+    classifier = joblib.load(tmp_path / "scope.joblib")
+    assert classifier.predict(["What does Article 25 of the Constitution say?"])[0] == 1
+    assert (tmp_path / "holdout.csv").read_text(encoding="utf-8").startswith("question,label")
