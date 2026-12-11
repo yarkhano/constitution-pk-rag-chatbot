@@ -115,7 +115,7 @@ class Pipeline:
                 settings.pinecone.index
             ),
             namespace=settings.pinecone.namespace,
-            reranker=CrossEncoder(r.rerank_model),
+            reranker=CrossEncoder(r.rerank_model, max_length=256),
             dense_k=r.dense_k,
             bm25_k=r.bm25_k,
             rrf_k=r.rrf_k,
