@@ -14,7 +14,7 @@ retrieval:
 scope:
   threshold: 0.5
 llm:
-  primary:  { provider: groq,   model: llama-3.3-70b-versatile }
+  primary:  { provider: groq,   model: openai/gpt-oss-120b }
   fallback: { provider: gemini, model: gemini-2.5-flash }
   temperature: 0
   max_tokens: 600
