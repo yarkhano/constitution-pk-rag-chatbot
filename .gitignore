@@ -10,3 +10,4 @@ __pycache__/
 htmlcov/
 submission.zip
 .DS_Store
+results/feedback.csv
