@@ -1,0 +1,100 @@
+id,question,category,difficulty,gold,retrieved,precision@5,recall@5,f1@5,rr,hit
+1,What does Article 1 say about the territories of Pakistan?,general,easy,1,1;258;175;ANNEX;15,0.2,1.0,0.333,1.0,1
+2,What is the state religion of Pakistan?,general,easy,2,2;ANNEX;1;7;150,0.2,1.0,0.333,1.0,1
+3,Is the Objectives Resolution part of the Constitution?,general,medium,2A,2A;267A;234;203A;247,0.2,1.0,0.333,1.0,1
+4,What does the Constitution say about elimination of exploitation?,principles_of_policy,medium,3,3;267B;47;47;254,0.2,1.0,0.333,1.0,1
+5,Is every citizen entitled to be treated in accordance with law?,fundamental_rights,medium,4,4;17;5;16;19,0.2,1.0,0.333,1.0,1
+6,What is the duty of every citizen towards the State?,general,medium,5,5;16;17;23;19A,0.2,1.0,0.333,1.0,1
+7,What is high treason according to the Constitution?,general,medium,6,6;199;192;202;262,0.2,1.0,0.333,1.0,1
+8,What happens to a law that is inconsistent with fundamental rights?,fundamental_rights,medium,8,8;233;199;143;184,0.2,1.0,0.333,1.0,1
+9,Can a person be deprived of life or liberty?,fundamental_rights,easy,9,9;24;185;63;24,0.2,1.0,0.333,1.0,1
+10,Within how many hours must an arrested person be produced before a magistrate?,fundamental_rights,medium,10,10;10;10;255;199,0.6,1.0,0.75,1.0,1
+11,Does an arrested person have the right to consult a lawyer?,fundamental_rights,medium,10,10;57;10;10A;4,0.4,1.0,0.571,1.0,1
+12,Is there a right to a fair trial in Pakistan?,fundamental_rights,easy,10A,10A;175;17;15;19,0.2,1.0,0.333,1.0,1
+13,Is slavery allowed in Pakistan?,fundamental_rights,easy,11,11;15;151;23;27,0.2,1.0,0.333,1.0,1
+14,Is forced labour prohibited by the Constitution?,fundamental_rights,easy,11,11;237;63;4;142,0.2,1.0,0.333,1.0,1
+15,Can a person be punished for an act that was not an offence when it was done?,fundamental_rights,hard,12,12;13;254;11;63,0.2,1.0,0.333,1.0,1
+16,Can a person be punished twice for the same offence?,fundamental_rights,medium,13,13;12;63;223;10,0.2,1.0,0.333,1.0,1
+17,Can a person accused of an offence be forced to be a witness against himself?,fundamental_rights,hard,13,13;10A;11;12;203DD,0.2,1.0,0.333,1.0,1
+18,Is torture allowed for extracting evidence?,fundamental_rights,medium,14,14;10;212B;13;203DD,0.2,1.0,0.333,1.0,1
+19,What does the Constitution say about the privacy of home?,fundamental_rights,medium,14,14;35;19A;9;24,0.2,1.0,0.333,1.0,1
+20,Can a citizen move freely and live anywhere in Pakistan?,fundamental_rights,easy,15,15;23;4;19;PREAMBLE,0.2,1.0,0.333,1.0,1
+21,Do citizens have the right to assemble peacefully?,fundamental_rights,easy,16,16;15;17;19A;4,0.2,1.0,0.333,1.0,1
+22,Can citizens form associations or unions?,fundamental_rights,easy,17,17;25;259;32;28,0.2,1.0,0.333,1.0,1
+23,Can a citizen form or be a member of a political party?,fundamental_rights,medium,17,17;63A;62;106;63,0.2,1.0,0.333,1.0,1
+24,Does every citizen have the right to carry on a lawful trade or business?,fundamental_rights,medium,18,18;17;16;19A;23,0.2,1.0,0.333,1.0,1
+25,Is freedom of speech guaranteed in Pakistan?,fundamental_rights,easy,19,19;15;66;17;PREAMBLE,0.2,1.0,0.333,1.0,1
+26,Is there freedom of the press?,fundamental_rights,medium,19,19;16;66;15;17,0.2,1.0,0.333,1.0,1
+27,Can a citizen access information about matters of public importance?,fundamental_rights,easy,19A,19A;26;19;16;17,0.2,1.0,0.333,1.0,1
+28,Can every citizen practise and propagate his religion?,fundamental_rights,easy,20,20;22;PREAMBLE;17;5,0.2,1.0,0.333,1.0,1
+29,Can a student be forced to receive religious instruction of another religion?,fundamental_rights,hard,22,22;21;20;2;26,0.2,1.0,0.333,1.0,1
+30,Does every citizen have the right to acquire and hold property?,fundamental_rights,medium,23,23;4;15;19A;16,0.2,1.0,0.333,1.0,1
+31,Can the government take private property without compensation?,fundamental_rights,medium,24,24;165;172;253;173,0.2,1.0,0.333,1.0,1
+32,Are all citizens equal before law?,fundamental_rights,easy,25,25;259;16;26;17,0.2,1.0,0.333,1.0,1
+33,Is discrimination on the basis of sex allowed?,fundamental_rights,easy,25,25;26;27;22;37,0.2,1.0,0.333,1.0,1
+34,Can the State make special laws for the protection of women and children?,fundamental_rights,medium,25,25;26;35;37;36,0.2,1.0,0.333,1.0,1
+35,Which children have a right to free and compulsory education?,fundamental_rights,easy,25A,25A;37;11;15;20,0.2,1.0,0.333,1.0,1
+36,Can a citizen be refused entry to a public place because of race or religion?,fundamental_rights,medium,26,26;22;27;15;33,0.2,1.0,0.333,1.0,1
+37,Can a qualified citizen be denied a government job because of religion or caste?,fundamental_rights,medium,27,27;22;62;21;63,0.2,1.0,0.333,1.0,1
+38,Do people with a distinct language or culture have the right to preserve it?,fundamental_rights,medium,28,28;THIRD SCHEDULE;THIRD SCHEDULE;36;57,0.2,1.0,0.333,1.0,1
+39,What steps should the State take for the Islamic way of life?,principles_of_policy,medium,31,31;230;40;203D;230,0.2,1.0,0.333,1.0,1
+40,What does the Constitution say about women's participation in national life?,principles_of_policy,medium,34,34;263;25;55;39,0.2,1.0,0.333,1.0,1
+41,"What does the State do to protect the family, mother and child?",principles_of_policy,medium,35,35;36;9;248;24,0.2,1.0,0.333,1.0,1
+42,How does the State protect minorities?,principles_of_policy,medium,36,36;25;35;33;PREAMBLE,0.2,1.0,0.333,1.0,1
+43,What does the State do to promote social justice and remove illiteracy?,principles_of_policy,hard,37,37;38;32;36;PREAMBLE,0.2,1.0,0.333,1.0,1
+44,Who can become the President of Pakistan?,president,medium,41,41;43;THIRD SCHEDULE;50;49,0.2,1.0,0.333,1.0,1
+45,How is the President of Pakistan elected?,president,easy,41,41;43;49;42;THIRD SCHEDULE,0.2,1.0,0.333,1.0,1
+46,What is the term of office of the President?,president,easy,44,44;250;43;41;248,0.2,1.0,0.333,1.0,1
+47,Can the President grant pardons?,president,easy,45,45;248;47;243;75,0.2,1.0,0.333,1.0,1
+48,How can the President be impeached?,president,hard,47,47;47;209;248;41,0.4,1.0,0.571,1.0,1
+49,Does the President act on the advice of the Prime Minister?,president,medium,48,48;48;93;92;90,0.4,1.0,0.571,1.0,1
+50,Who acts as President if the office becomes vacant?,president,medium,49,49;196;181;43;53,0.2,1.0,0.333,1.0,1
+51,What does Parliament consist of?,parliament,easy,50,50;153;175A;213;176,0.2,1.0,0.333,1.0,1
+52,How many seats are there in the National Assembly?,parliament,medium,51,51;51;271;54;91,0.4,1.0,0.571,1.0,1
+53,What is the term of the National Assembly?,parliament,easy,52,52;224;272;271;51,0.2,1.0,0.333,1.0,1
+54,How are the Speaker and Deputy Speaker of the National Assembly chosen?,parliament,medium,53,53;53;108;91;61,0.4,1.0,0.571,1.0,1
+55,Can the President dissolve the National Assembly?,parliament,hard,58,58;53;112;41;54,0.2,1.0,0.333,1.0,1
+56,How is the Senate composed?,parliament,medium,59,59;272;60;272;61,0.2,1.0,0.333,1.0,1
+57,What are the qualifications to become a member of Parliament?,parliament,medium,62,62;113;63;63;271,0.2,1.0,0.333,1.0,1
+58,On what grounds is a member of Parliament disqualified?,parliament,hard,63,63A;63;63;63;63,0.8,1.0,0.889,0.5,1
+59,What happens if a member defects from his political party?,parliament,hard,63A,63A;63;64;63;63,0.2,1.0,0.333,1.0,1
+60,How is a bill passed by Parliament?,parliament,hard,70,70;75;239;116;73,0.2,1.0,0.333,1.0,1
+61,How is a Money Bill passed?,parliament,hard,73,73;75;70;116;73,0.4,1.0,0.571,1.0,1
+62,How long does the President have to assent to a bill?,parliament,hard,75,75;116;70;73;239,0.2,1.0,0.333,1.0,1
+63,Can the President make laws by ordinance?,president,medium,89,89;89;247;268;99,0.4,1.0,0.571,1.0,1
+64,In whose name is the executive authority of the Federation exercised?,federal_government,medium,90,90;97;149;173;148,0.2,1.0,0.333,1.0,1
+65,How is the Prime Minister elected?,federal_government,medium,91,91;226;224;91;224A,0.4,1.0,0.571,1.0,1
+66,How can a vote of no-confidence be passed against the Prime Minister?,federal_government,medium,95,95;136;96;58;63A,0.2,1.0,0.333,1.0,1
+67,Who appoints the Governor of a Province?,provinces,easy,101,101;140;132;103;105,0.2,1.0,0.333,1.0,1
+68,Can a Provincial Assembly be dissolved?,provinces,medium,112,112;107;224;128;130,0.2,1.0,0.333,1.0,1
+69,What does the Constitution say about local government in the provinces?,provinces,medium,140A,140A;147;258;137;222,0.2,1.0,0.333,1.0,1
+70,Who can make laws on the matters in the Federal Legislative List?,provinces,hard,142,142;270;70;141;270AA,0.2,1.0,0.333,1.0,1
+71,What happens if a provincial law conflicts with a federal law?,provinces,medium,143,143;141;167;203D;260,0.2,1.0,0.333,1.0,1
+72,What is the Council of Common Interests?,federation_provinces,medium,153,153;FOURTH SCHEDULE;156;210;230,0.2,1.0,0.333,1.0,1
+73,What are the functions of the Council of Common Interests?,federation_provinces,medium,154,153;154;230;230;FOURTH SCHEDULE,0.2,1.0,0.333,0.5,1
+74,What is the National Economic Council?,federation_provinces,medium,156,156;FOURTH SCHEDULE;160;160;153,0.2,1.0,0.333,1.0,1
+75,What is the role of the National Finance Commission?,finance,medium,160,160;160;219;88;156,0.4,1.0,0.571,1.0,1
+76,Who appoints the Auditor-General of Pakistan?,finance,easy,168,168;100;THIRD SCHEDULE;SECOND SCHEDULE;171,0.2,1.0,0.333,1.0,1
+77,Which courts are established by the Constitution?,judiciary,medium,175,175;192;176;212;212A,0.2,1.0,0.333,1.0,1
+78,Who appoints judges of the Supreme Court?,judiciary,hard,175A;177,177;181;175A;182;203F,0.4,1.0,0.571,1.0,1
+79,What is the retirement age of a Supreme Court judge?,judiciary,easy,179,179;195;FIFTH SCHEDULE;206;181,0.2,1.0,0.333,1.0,1
+80,What is the original jurisdiction of the Supreme Court?,judiciary,medium,184,184;185;185;186;175,0.2,1.0,0.333,1.0,1
+81,Can the President ask the Supreme Court for its opinion on a question of law?,judiciary,medium,186,186;209;185;203F;187,0.2,1.0,0.333,1.0,1
+82,Are decisions of the Supreme Court binding on other courts?,judiciary,easy,189,189;203GG;201;184;186A,0.2,1.0,0.333,1.0,1
+83,What writs can a High Court issue?,judiciary,hard,199,201;202;187;199;185,0.2,1.0,0.333,0.25,1
+84,What is the Federal Shariat Court?,judiciary,medium,203C,203C;208;203C;203;203B,0.4,1.0,0.571,1.0,1
+85,How can a judge of the Supreme Court be removed?,judiciary,hard,209,209;206;181;177;200,0.2,1.0,0.333,1.0,1
+86,What are the duties of the Election Commission?,elections,medium,219,219;218;221;SECOND SCHEDULE;213,0.2,1.0,0.333,1.0,1
+87,When must general elections be held after the National Assembly is dissolved?,elections,hard,224,224;224;270BB;58;91,0.4,1.0,0.571,1.0,1
+88,Can laws be made that are against the Holy Quran and Sunnah?,islamic_provisions,medium,227,227;203D;230;31;THIRD SCHEDULE,0.2,1.0,0.333,1.0,1
+89,What are the functions of the Council of Islamic Ideology?,islamic_provisions,medium,230,230;230;228;231;229,0.4,1.0,0.571,1.0,1
+90,When can the President proclaim an emergency?,emergency,hard,232,232;280;232;270A;75,0.4,1.0,0.571,1.0,1
+91,Can fundamental rights be suspended during an emergency?,emergency,hard,233,233;232;232;8;280,0.2,1.0,0.333,1.0,1
+92,How can the Constitution be amended?,amendments,hard,238;239,238;239;270AA;267A;75,0.4,1.0,0.571,1.0,1
+93,Who has command of the Armed Forces?,armed_forces,medium,243,243;245;FOURTH SCHEDULE;39;244,0.2,1.0,0.333,1.0,1
+94,What are the functions of the Armed Forces?,armed_forces,medium,245,245;243;FOURTH SCHEDULE;244;39,0.2,1.0,0.333,1.0,1
+95,Is the President answerable to any court for his official acts?,president,hard,248,248;186;48;203C;203D,0.2,1.0,0.333,1.0,1
+96,What is the national language of Pakistan?,general,easy,251,251;31;1;50;2,0.2,1.0,0.333,1.0,1
+97,What does Article 25 say?,exact_lookup,easy,25,25;25A;24;254;204,0.2,1.0,0.333,1.0,1
+98,Explain Article 19A.,exact_lookup,easy,19A,19A;17;203A;212A;201,0.2,1.0,0.333,1.0,1
+99,What does Article 62 provide?,exact_lookup,easy,62,62;61;113;38;24,0.2,1.0,0.333,1.0,1

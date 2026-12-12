@@ -1,0 +1,2 @@
+questions,precision@5,recall@5,f1@5,mrr,hit_rate@5
+99,0.24,1.0,0.379,0.982,1.0
